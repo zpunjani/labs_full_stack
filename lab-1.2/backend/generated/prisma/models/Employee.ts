@@ -41,6 +41,7 @@ export type EmployeeMinAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   departmentId: number | null
+  createdById: string | null
 }
 
 export type EmployeeMaxAggregateOutputType = {
@@ -48,6 +49,7 @@ export type EmployeeMaxAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   departmentId: number | null
+  createdById: string | null
 }
 
 export type EmployeeCountAggregateOutputType = {
@@ -55,6 +57,7 @@ export type EmployeeCountAggregateOutputType = {
   firstName: number
   lastName: number
   departmentId: number
+  createdById: number
   _all: number
 }
 
@@ -74,6 +77,7 @@ export type EmployeeMinAggregateInputType = {
   firstName?: true
   lastName?: true
   departmentId?: true
+  createdById?: true
 }
 
 export type EmployeeMaxAggregateInputType = {
@@ -81,6 +85,7 @@ export type EmployeeMaxAggregateInputType = {
   firstName?: true
   lastName?: true
   departmentId?: true
+  createdById?: true
 }
 
 export type EmployeeCountAggregateInputType = {
@@ -88,6 +93,7 @@ export type EmployeeCountAggregateInputType = {
   firstName?: true
   lastName?: true
   departmentId?: true
+  createdById?: true
   _all?: true
 }
 
@@ -182,6 +188,7 @@ export type EmployeeGroupByOutputType = {
   firstName: string
   lastName: string
   departmentId: number
+  createdById: string | null
   _count: EmployeeCountAggregateOutputType | null
   _avg: EmployeeAvgAggregateOutputType | null
   _sum: EmployeeSumAggregateOutputType | null
@@ -212,7 +219,9 @@ export type EmployeeWhereInput = {
   firstName?: Prisma.StringFilter<"Employee"> | string
   lastName?: Prisma.StringFilter<"Employee"> | string
   departmentId?: Prisma.IntFilter<"Employee"> | number
+  createdById?: Prisma.StringNullableFilter<"Employee"> | string | null
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type EmployeeOrderByWithRelationInput = {
@@ -220,7 +229,9 @@ export type EmployeeOrderByWithRelationInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   department?: Prisma.DepartmentOrderByWithRelationInput
+  createdBy?: Prisma.UserOrderByWithRelationInput
 }
 
 export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
@@ -231,7 +242,9 @@ export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
   firstName?: Prisma.StringFilter<"Employee"> | string
   lastName?: Prisma.StringFilter<"Employee"> | string
   departmentId?: Prisma.IntFilter<"Employee"> | number
+  createdById?: Prisma.StringNullableFilter<"Employee"> | string | null
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
+  createdBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type EmployeeOrderByWithAggregationInput = {
@@ -239,6 +252,7 @@ export type EmployeeOrderByWithAggregationInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.EmployeeCountOrderByAggregateInput
   _avg?: Prisma.EmployeeAvgOrderByAggregateInput
   _max?: Prisma.EmployeeMaxOrderByAggregateInput
@@ -254,12 +268,14 @@ export type EmployeeScalarWhereWithAggregatesInput = {
   firstName?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"Employee"> | string
   departmentId?: Prisma.IntWithAggregatesFilter<"Employee"> | number
+  createdById?: Prisma.StringNullableWithAggregatesFilter<"Employee"> | string | null
 }
 
 export type EmployeeCreateInput = {
   firstName: string
   lastName: string
   department: Prisma.DepartmentCreateNestedOneWithoutEmployeesInput
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedEmployeesInput
 }
 
 export type EmployeeUncheckedCreateInput = {
@@ -267,12 +283,14 @@ export type EmployeeUncheckedCreateInput = {
   firstName: string
   lastName: string
   departmentId: number
+  createdById?: string | null
 }
 
 export type EmployeeUpdateInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.DepartmentUpdateOneRequiredWithoutEmployeesNestedInput
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedEmployeesNestedInput
 }
 
 export type EmployeeUncheckedUpdateInput = {
@@ -280,6 +298,7 @@ export type EmployeeUncheckedUpdateInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EmployeeCreateManyInput = {
@@ -287,6 +306,7 @@ export type EmployeeCreateManyInput = {
   firstName: string
   lastName: string
   departmentId: number
+  createdById?: string | null
 }
 
 export type EmployeeUpdateManyMutationInput = {
@@ -299,6 +319,7 @@ export type EmployeeUncheckedUpdateManyInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   departmentId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EmployeeListRelationFilter = {
@@ -316,6 +337,7 @@ export type EmployeeCountOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
 }
 
 export type EmployeeAvgOrderByAggregateInput = {
@@ -328,6 +350,7 @@ export type EmployeeMaxOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
 }
 
 export type EmployeeMinOrderByAggregateInput = {
@@ -335,11 +358,54 @@ export type EmployeeMinOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+  createdById?: Prisma.SortOrder
 }
 
 export type EmployeeSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   departmentId?: Prisma.SortOrder
+}
+
+export type EmployeeCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutCreatedByInput, Prisma.EmployeeUncheckedCreateWithoutCreatedByInput> | Prisma.EmployeeCreateWithoutCreatedByInput[] | Prisma.EmployeeUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutCreatedByInput | Prisma.EmployeeCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.EmployeeCreateManyCreatedByInputEnvelope
+  connect?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+}
+
+export type EmployeeUncheckedCreateNestedManyWithoutCreatedByInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutCreatedByInput, Prisma.EmployeeUncheckedCreateWithoutCreatedByInput> | Prisma.EmployeeCreateWithoutCreatedByInput[] | Prisma.EmployeeUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutCreatedByInput | Prisma.EmployeeCreateOrConnectWithoutCreatedByInput[]
+  createMany?: Prisma.EmployeeCreateManyCreatedByInputEnvelope
+  connect?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+}
+
+export type EmployeeUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutCreatedByInput, Prisma.EmployeeUncheckedCreateWithoutCreatedByInput> | Prisma.EmployeeCreateWithoutCreatedByInput[] | Prisma.EmployeeUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutCreatedByInput | Prisma.EmployeeCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.EmployeeUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.EmployeeUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.EmployeeCreateManyCreatedByInputEnvelope
+  set?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  disconnect?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  delete?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  connect?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  update?: Prisma.EmployeeUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.EmployeeUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.EmployeeUpdateManyWithWhereWithoutCreatedByInput | Prisma.EmployeeUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
+}
+
+export type EmployeeUncheckedUpdateManyWithoutCreatedByNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutCreatedByInput, Prisma.EmployeeUncheckedCreateWithoutCreatedByInput> | Prisma.EmployeeCreateWithoutCreatedByInput[] | Prisma.EmployeeUncheckedCreateWithoutCreatedByInput[]
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutCreatedByInput | Prisma.EmployeeCreateOrConnectWithoutCreatedByInput[]
+  upsert?: Prisma.EmployeeUpsertWithWhereUniqueWithoutCreatedByInput | Prisma.EmployeeUpsertWithWhereUniqueWithoutCreatedByInput[]
+  createMany?: Prisma.EmployeeCreateManyCreatedByInputEnvelope
+  set?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  disconnect?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  delete?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  connect?: Prisma.EmployeeWhereUniqueInput | Prisma.EmployeeWhereUniqueInput[]
+  update?: Prisma.EmployeeUpdateWithWhereUniqueWithoutCreatedByInput | Prisma.EmployeeUpdateWithWhereUniqueWithoutCreatedByInput[]
+  updateMany?: Prisma.EmployeeUpdateManyWithWhereWithoutCreatedByInput | Prisma.EmployeeUpdateManyWithWhereWithoutCreatedByInput[]
+  deleteMany?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
 }
 
 export type EmployeeCreateNestedManyWithoutDepartmentInput = {
@@ -384,15 +450,71 @@ export type EmployeeUncheckedUpdateManyWithoutDepartmentNestedInput = {
   deleteMany?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type EmployeeCreateWithoutCreatedByInput = {
+  firstName: string
+  lastName: string
+  department: Prisma.DepartmentCreateNestedOneWithoutEmployeesInput
+}
+
+export type EmployeeUncheckedCreateWithoutCreatedByInput = {
+  id?: number
+  firstName: string
+  lastName: string
+  departmentId: number
+}
+
+export type EmployeeCreateOrConnectWithoutCreatedByInput = {
+  where: Prisma.EmployeeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployeeCreateWithoutCreatedByInput, Prisma.EmployeeUncheckedCreateWithoutCreatedByInput>
+}
+
+export type EmployeeCreateManyCreatedByInputEnvelope = {
+  data: Prisma.EmployeeCreateManyCreatedByInput | Prisma.EmployeeCreateManyCreatedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type EmployeeUpsertWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.EmployeeWhereUniqueInput
+  update: Prisma.XOR<Prisma.EmployeeUpdateWithoutCreatedByInput, Prisma.EmployeeUncheckedUpdateWithoutCreatedByInput>
+  create: Prisma.XOR<Prisma.EmployeeCreateWithoutCreatedByInput, Prisma.EmployeeUncheckedCreateWithoutCreatedByInput>
+}
+
+export type EmployeeUpdateWithWhereUniqueWithoutCreatedByInput = {
+  where: Prisma.EmployeeWhereUniqueInput
+  data: Prisma.XOR<Prisma.EmployeeUpdateWithoutCreatedByInput, Prisma.EmployeeUncheckedUpdateWithoutCreatedByInput>
+}
+
+export type EmployeeUpdateManyWithWhereWithoutCreatedByInput = {
+  where: Prisma.EmployeeScalarWhereInput
+  data: Prisma.XOR<Prisma.EmployeeUpdateManyMutationInput, Prisma.EmployeeUncheckedUpdateManyWithoutCreatedByInput>
+}
+
+export type EmployeeScalarWhereInput = {
+  AND?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
+  OR?: Prisma.EmployeeScalarWhereInput[]
+  NOT?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
+  id?: Prisma.IntFilter<"Employee"> | number
+  firstName?: Prisma.StringFilter<"Employee"> | string
+  lastName?: Prisma.StringFilter<"Employee"> | string
+  departmentId?: Prisma.IntFilter<"Employee"> | number
+  createdById?: Prisma.StringNullableFilter<"Employee"> | string | null
+}
+
 export type EmployeeCreateWithoutDepartmentInput = {
   firstName: string
   lastName: string
+  createdBy?: Prisma.UserCreateNestedOneWithoutCreatedEmployeesInput
 }
 
 export type EmployeeUncheckedCreateWithoutDepartmentInput = {
   id?: number
   firstName: string
   lastName: string
+  createdById?: string | null
 }
 
 export type EmployeeCreateOrConnectWithoutDepartmentInput = {
@@ -421,37 +543,58 @@ export type EmployeeUpdateManyWithWhereWithoutDepartmentInput = {
   data: Prisma.XOR<Prisma.EmployeeUpdateManyMutationInput, Prisma.EmployeeUncheckedUpdateManyWithoutDepartmentInput>
 }
 
-export type EmployeeScalarWhereInput = {
-  AND?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
-  OR?: Prisma.EmployeeScalarWhereInput[]
-  NOT?: Prisma.EmployeeScalarWhereInput | Prisma.EmployeeScalarWhereInput[]
-  id?: Prisma.IntFilter<"Employee"> | number
-  firstName?: Prisma.StringFilter<"Employee"> | string
-  lastName?: Prisma.StringFilter<"Employee"> | string
-  departmentId?: Prisma.IntFilter<"Employee"> | number
+export type EmployeeCreateManyCreatedByInput = {
+  id?: number
+  firstName: string
+  lastName: string
+  departmentId: number
+}
+
+export type EmployeeUpdateWithoutCreatedByInput = {
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutEmployeesNestedInput
+}
+
+export type EmployeeUncheckedUpdateWithoutCreatedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type EmployeeUncheckedUpdateManyWithoutCreatedByInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type EmployeeCreateManyDepartmentInput = {
   id?: number
   firstName: string
   lastName: string
+  createdById?: string | null
 }
 
 export type EmployeeUpdateWithoutDepartmentInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdBy?: Prisma.UserUpdateOneWithoutCreatedEmployeesNestedInput
 }
 
 export type EmployeeUncheckedUpdateWithoutDepartmentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type EmployeeUncheckedUpdateManyWithoutDepartmentInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  createdById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -461,7 +604,9 @@ export type EmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   firstName?: boolean
   lastName?: boolean
   departmentId?: boolean
+  createdById?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Employee$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["employee"]>
 
 export type EmployeeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -469,7 +614,9 @@ export type EmployeeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   firstName?: boolean
   lastName?: boolean
   departmentId?: boolean
+  createdById?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Employee$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["employee"]>
 
 export type EmployeeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -477,7 +624,9 @@ export type EmployeeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   firstName?: boolean
   lastName?: boolean
   departmentId?: boolean
+  createdById?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Employee$createdByArgs<ExtArgs>
 }, ExtArgs["result"]["employee"]>
 
 export type EmployeeSelectScalar = {
@@ -485,29 +634,35 @@ export type EmployeeSelectScalar = {
   firstName?: boolean
   lastName?: boolean
   departmentId?: boolean
+  createdById?: boolean
 }
 
-export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "departmentId", ExtArgs["result"]["employee"]>
+export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "departmentId" | "createdById", ExtArgs["result"]["employee"]>
 export type EmployeeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Employee$createdByArgs<ExtArgs>
 }
 export type EmployeeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Employee$createdByArgs<ExtArgs>
 }
 export type EmployeeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  createdBy?: boolean | Prisma.Employee$createdByArgs<ExtArgs>
 }
 
 export type $EmployeePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Employee"
   objects: {
     department: Prisma.$DepartmentPayload<ExtArgs>
+    createdBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     firstName: string
     lastName: string
     departmentId: number
+    createdById: string | null
   }, ExtArgs["result"]["employee"]>
   composites: {}
 }
@@ -903,6 +1058,7 @@ readonly fields: EmployeeFieldRefs;
 export interface Prisma__EmployeeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   department<T extends Prisma.DepartmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  createdBy<T extends Prisma.Employee$createdByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$createdByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -936,6 +1092,7 @@ export interface EmployeeFieldRefs {
   readonly firstName: Prisma.FieldRef<"Employee", 'String'>
   readonly lastName: Prisma.FieldRef<"Employee", 'String'>
   readonly departmentId: Prisma.FieldRef<"Employee", 'Int'>
+  readonly createdById: Prisma.FieldRef<"Employee", 'String'>
 }
     
 
@@ -1334,6 +1491,25 @@ export type EmployeeDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Employees to delete.
    */
   limit?: number
+}
+
+/**
+ * Employee.createdBy
+ */
+export type Employee$createdByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

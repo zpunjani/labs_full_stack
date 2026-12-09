@@ -2,8 +2,12 @@
 import { useOrganization } from '../../hooks/useOrganization'
 import OrganizationForm from '../organizationForm/Organization-form'
 import { Show, SignInButton } from "@clerk/react";
+import { useUser } from "@clerk/react";
 
 function Organization() {
+    const { user } = useUser();
+    const isAdmin = user?.publicMetadata?.role === "admin";
+
     const { roles, loading, error, addRole, removeRole } = useOrganization()
 
     if (loading) {
@@ -26,18 +30,20 @@ function Organization() {
                             {role.role}
                         </span>
 
-                        <Show when="signed-in">
-                            <button 
-                                type="button" 
-                                onClick={() => removeRole(role)}>Delete
+                        {isAdmin && (
+                            <button type="button" onClick={() => removeRole(role)}> Delete
                             </button>
-                        </Show>
+                        )}
                     </div>
                 ))}
             </div>
 
             <Show when="signed-in">
-                <OrganizationForm onAddRole={addRole} />
+                {isAdmin ? (
+                    <OrganizationForm onAddRole={addRole} />
+                ) : (
+                    <p>Only Admins can add roles</p>
+                )}
             </Show>
 
             <Show when="signed-out">
