@@ -39,7 +39,11 @@ function Organization() {
             </div>
 
             <Show when="signed-in">
-                <OrganizationForm onAddRole={addRole} />
+                {isAdmin ? (
+                    <OrganizationForm onAddRole={addRole} />
+                ) : (
+                    <p>Only Admins can add roles</p>
+                )}
             </Show>
 
             <Show when="signed-out">

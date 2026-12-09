@@ -1,9 +1,11 @@
 import EmployeeDirectory from "../employee-directory/employee-directory";
 import EmployeeForm from '../employee-form/employee-form';
 import  { useEmployee } from '../../hooks/useEmployee';
-import { Show, SignInButton } from "@clerk/react";
+import { useUser, Show, SignInButton } from "@clerk/react";
 
 function Employees()   {
+    const { user } = useUser();
+    const isAdmin = user?.publicMetadata?.role === "admin";
 
     const { departments, loading, error, addEmployee } = useEmployee();
 
@@ -17,7 +19,11 @@ function Employees()   {
             <EmployeeDirectory departments={departments} />
 
             <Show when="signed-in">
-                <EmployeeForm departments={departments} onAddEmployee={addEmployee} />
+                {isAdmin ? (
+                    <EmployeeForm departments={departments} onAddEmployee={addEmployee} />
+                ) : (
+                    <p>Only Admins can add employees</p>
+                )}
             </Show>
 
             <Show when="signed-out">
