@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { employeeController } from "../controllers/employeeController";
 import { validateEmployee } from "../validations/employeeValidation";
-import { requireAdmin } from "../middleware/requireAdmin";
+import { requireUser } from "../middleware/requireUser";
 
 const router = Router();
 
 router.get("/", employeeController.getAll);
-router.post("/", requireAdmin, validateEmployee, employeeController.add);   
+router.post("/", requireUser, validateEmployee, employeeController.add);   
 
 export default router;

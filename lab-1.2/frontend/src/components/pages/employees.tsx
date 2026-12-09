@@ -4,6 +4,7 @@ import  { useEmployee } from '../../hooks/useEmployee';
 import { Show, SignInButton } from "@clerk/react";
 
 function Employees()   {
+
     const { departments, loading, error, addEmployee } = useEmployee();
 
     if (loading) {
