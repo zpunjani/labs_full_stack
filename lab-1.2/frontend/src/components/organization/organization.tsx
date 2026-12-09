@@ -1,7 +1,7 @@
 // Organization and management
 import { useOrganization } from '../../hooks/useOrganization'
 import OrganizationForm from '../organizationForm/Organization-form'
-
+import { Show, SignInButton } from "@clerk/react";
 
 function Organization() {
     const { roles, loading, error, addRole, removeRole } = useOrganization()
@@ -26,15 +26,29 @@ function Organization() {
                             {role.role}
                         </span>
 
-                        <button 
-                            type="button" 
-                            onClick={() => removeRole(role)}>Delete
-                        </button>
+                        <Show when="signed-in">
+                            <button 
+                                type="button" 
+                                onClick={() => removeRole(role)}>Delete
+                            </button>
+                        </Show>
                     </div>
                 ))}
             </div>
 
-            <OrganizationForm onAddRole={addRole} />
+            <Show when="signed-in">
+                <OrganizationForm onAddRole={addRole} />
+            </Show>
+
+            <Show when="signed-out">
+                <section>
+                    <p>You must be logged in.</p>
+                    <SignInButton mode="modal">
+                        <button>Log In</button>
+                    </SignInButton>
+                </section>
+            </Show>
+
         </main>
     )
 }
