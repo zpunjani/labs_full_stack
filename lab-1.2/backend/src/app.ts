@@ -4,6 +4,7 @@ import cors from "cors";
 import type {Request,Response,NextFunction} from "express";
 import employeeRoutes from "./routes/employeeRoutes";
 import organizationRoutes from "./routes/organizationRoutes";
+import { clerkMiddleware } from "@clerk/express";
 
 const app = express();
 
@@ -14,6 +15,8 @@ if (!frontendUrl) {
 }
 
 app.use(cors({origin: frontendUrl}));
+
+app.use(clerkMiddleware({authorizedParties: [frontendUrl]}));
 
 app.use(express.json());
 
