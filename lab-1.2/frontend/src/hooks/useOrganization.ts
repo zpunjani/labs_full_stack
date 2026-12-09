@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react';
 import { organizationService } from '../services/organizationService';
 import type { Role } from '../types/organization';
 import type { AddRoleFunction } from '../types/addRole';
+import { useAuth } from '@clerk/react';
 
 export function useOrganization() {
+    const { getToken } = useAuth();
+
     const [roles, setRoles] = useState<Role[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -40,7 +43,13 @@ export function useOrganization() {
     ): Promise<AddRoleFunction> {
         setError(null);
         try {
-            const updatedRoles = await organizationService.addRole(newRole);
+            const token = await getToken();
+
+            if (!token) {
+                throw new Error("You must be logged in.");
+            }
+            
+            const updatedRoles = await organizationService.addRole(newRole, token);
             setRoles(updatedRoles);
             return { success: true, error: null };
         } catch (error) {
@@ -59,7 +68,13 @@ export function useOrganization() {
         setError(null);
 
         try {
-            const updatedRoles = await organizationService.removeRole(roleToRemove);
+            const token = await getToken();
+
+            if (!token) {
+                throw new Error("You must be logged in.");
+            }
+            
+            const updatedRoles = await organizationService.removeRole(roleToRemove, token);
             setRoles(updatedRoles);
         } catch (error) {
             const message =

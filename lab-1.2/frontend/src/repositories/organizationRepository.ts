@@ -17,22 +17,24 @@ export const organizationRepository = {
         return readJson<Role[]>(response);
     },
 
-    async addRole(newRole: Role): Promise<Role[]> {
+    async addRole(newRole: Role, token: string): Promise<Role[]> {
         const response = await fetch(endpoint, {
             method: "POST",
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify(newRole)
         });
         return readJson<Role[]>(response);
     },
 
-    async removeRole(roleToRemove: Role): Promise<Role[]> {
+    async removeRole(roleToRemove: Role, token: string): Promise<Role[]> {
         const response = await fetch(endpoint, {
             method: "DELETE",
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify(roleToRemove)
         });
