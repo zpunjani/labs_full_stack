@@ -34,9 +34,10 @@ export const employeeService = {
 async addEmployee(
         employee: Employee,
         departmentName: string,
+        token: string
 ): Promise<Department[]> {
         const departments = await employeeRepository.getDepartments();
         validateEmployee(employee, departmentName, departments);
-        return employeeRepository.addEmployee(departmentName, employee);
+        return employeeRepository.addEmployee(departmentName, employee, token);
     }
 };

@@ -17,11 +17,12 @@ export const employeeRepository = {
         return readJson<Department[]>(response);
         },
 
-    async addEmployee(departmentName: string, employee: Employee): Promise<Department[]> {
+    async addEmployee(departmentName: string, employee: Employee, token: string): Promise<Department[]> {
         const response = await fetch(endpoint, {
             method: "POST",
             headers: {  
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify({ employee, departmentName })
         });

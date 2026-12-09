@@ -38,13 +38,13 @@ export const organizationService = {
         return await organizationRepository.getRoles();
     },
 
-    async addRole(newRole: Role): Promise<Role[]> {
+    async addRole(newRole: Role, token: string): Promise<Role[]> {
         const roles = await organizationRepository.getRoles();
         validateRole(newRole, roles);
-        return organizationRepository.addRole(newRole);
+        return organizationRepository.addRole(newRole, token);
     },
 
-    async removeRole(roleToRemove: Role): Promise<Role[]> {
-        return organizationRepository.removeRole(roleToRemove);
+    async removeRole(roleToRemove: Role, token: string): Promise<Role[]> {
+        return organizationRepository.removeRole(roleToRemove, token);
     }
 };
